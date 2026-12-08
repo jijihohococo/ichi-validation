@@ -3,10 +3,10 @@ name: PHP Validation Tests
 on:
   pull_request:
     branches:
-      - master
+    - master
   push:
     branches:
-      - master
+    - master
 
 jobs:
   php-tests:
@@ -15,25 +15,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ['7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+        php-version: [ '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' ]
 
     name: PHP ${{ matrix.php-version }}
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+    - name: Checkout
+      uses: actions/checkout@v4
 
-      - name: Setup PHP ${{ matrix.php-version }}
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php-version }}
-          coverage: none
+    - name: Setup PHP ${{ matrix.php-version }}
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ matrix.php-version }}
+        coverage: none
 
-      - name: Install Composer dependencies
-        run: composer install --no-interaction --no-scripts
+    - name: Install Composer dependencies
+      run: composer install --no-interaction --no-scripts
 
-      - name: Run existing tests
-        run: php -d display_errors=1 test/index.php
+    - name: Run existing tests
+      run: php -d display_errors=1 test/index.php
 
-      - name: Run custom validator regression tests
-        run: php -d display_errors=1 test/custom_validator.php
+    - name: Run custom validator regression tests
+      run: php -d display_errors=1 test/custom_validator.php
