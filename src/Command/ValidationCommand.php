@@ -72,7 +72,6 @@ use JiJiHoHoCoCo\IchiValidation\CustomValidator;
 
 class " . $createdFile . " extends CustomValidator
 {
-
 	public function __construct()
 	{
 		//
@@ -96,7 +95,7 @@ class " . $createdFile . " extends CustomValidator
         switch ($command) {
             case $this->validationCommandLine:
                 return 'Validation';
-            break;
+                break;
         }
     }
 
@@ -105,7 +104,7 @@ class " . $createdFile . " extends CustomValidator
         switch ($command) {
             case $this->validationCommandLine:
                 return $this->getPath();
-            break;
+                break;
         }
     }
 
@@ -114,7 +113,7 @@ class " . $createdFile . " extends CustomValidator
         switch ($command) {
             case $this->validationCommandLine:
                 return $this->makeValidationContent($defaulFolder, $createdFile);
-            break;
+                break;
         }
     }
 
@@ -172,9 +171,9 @@ class " . $createdFile . " extends CustomValidator
                     }
 
                     fopen($currentFolder . '/' . $this->createdFile . '.php', 'w') or die('Unable to create ' . $createdOption);
-                        $createdFileContent = $this->checkContent($command, $newCreatedFolder, $this->createdFile);
-                        file_put_contents($currentFolder . '/' . $this->createdFile . '.php', $createdFileContent, LOCK_EX);
-                        return $this->success($this->createdFile, $createdOption);
+                    $createdFileContent = $this->checkContent($command, $newCreatedFolder, $this->createdFile);
+                    file_put_contents($currentFolder . '/' . $this->createdFile . '.php', $createdFileContent, LOCK_EX);
+                    return $this->success($this->createdFile, $createdOption);
                 }
             } catch (Exception $e) {
                 return $this->createError($this->createdFile, $createdOption);

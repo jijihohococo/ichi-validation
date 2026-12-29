@@ -20,12 +20,12 @@ class TypeBasedNumberValidation extends CustomValidator
     public function rule()
     {
         if ($this->type === $this->check) {
-			$value = $this->getValue();
-			$validatedInt = filter_var($value, FILTER_VALIDATE_INT);
-			$test = $validatedInt !== false && (int) $validatedInt > 0;
-			return $test;
-		}
-		return true;
+            $value = $this->getValue();
+            $validatedInt = filter_var($value, FILTER_VALIDATE_INT);
+            $test = $validatedInt !== false && (int) $validatedInt > 0;
+            return $test;
+        }
+        return true;
     }
 
     public function showErrorMessage()

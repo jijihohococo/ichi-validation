@@ -74,7 +74,7 @@ class Validator
 
     public function checkMime(array $extensions, string $key)
     {
-        return $this->checkFile($key) || (isset($_FILES[$key]) && isset($_FILES[$key]['name']) && !in_array(pathinfo($_FILES[$key]['name'], PATHINFO_EXTENSION), $extensions) );
+        return $this->checkFile($key) || (isset($_FILES[$key]) && isset($_FILES[$key]['name']) && !in_array(pathinfo($_FILES[$key]['name'], PATHINFO_EXTENSION), $extensions));
     }
 
     public function checkEmail($email)
@@ -101,7 +101,7 @@ class Validator
 
     public function checkData(string $key)
     {
-        return isset($this->data[$key]) && (is_array($this->data[$key]) || is_null($this->data[$key]) );
+        return isset($this->data[$key]) && (is_array($this->data[$key]) || is_null($this->data[$key]));
     }
 
     public function checkMin(int $number, string $key)
@@ -109,7 +109,7 @@ class Validator
         $this->number = $number;
         return !isset($this->data[$key]) ||
         $this->checkData($key) ||
-        (isset($this->data[$key]) && is_string($this->data[$key]) && strlen($this->data[$key]) < $this->number ) ||
+        (isset($this->data[$key]) && is_string($this->data[$key]) && strlen($this->data[$key]) < $this->number) ||
         (isset($this->data[$key]) && is_numeric($this->data[$key]) && $this->data[$key] < $this->number) ||
         (isset($_FILES[$key]) && convertToMb($_FILES[$key]['size']) < $this->number) ;
     }
@@ -119,7 +119,7 @@ class Validator
         $this->number = $number;
         return !isset($this->data[$key]) ||
         $this->checkData($key) ||
-        (isset($this->data[$key]) && is_string($this->data[$key]) && strlen($this->data[$key]) > $this->number ) ||
+        (isset($this->data[$key]) && is_string($this->data[$key]) && strlen($this->data[$key]) > $this->number) ||
         (isset($this->data[$key]) && is_numeric($this->data[$key]) && $this->data[$key] > $this->number) ||
         (isset($_FILES[$key]) && convertToMb($_FILES[$key]['size']) > $this->number) ;
     }
@@ -139,17 +139,17 @@ class Validator
         $availableBooleans = [
             0,1,'0','1',true,false
         ];
-        return !isset($this->data[$key]) || (isset($this->data[$key]) && !in_array($this->data[$key], $availableBooleans)  );
+        return !isset($this->data[$key]) || (isset($this->data[$key]) && !in_array($this->data[$key], $availableBooleans));
     }
 
     public function checkDouble(string $key)
     {
-        return !isset($this->data[$key]) || (isset($this->data[$key]) && !is_double($this->data[$key])  );
+        return !isset($this->data[$key]) || (isset($this->data[$key]) && !is_double($this->data[$key]));
     }
 
     public function checkArray(string $key)
     {
-        return !isset($this->data[$key]) || (isset($this->data[$key]) && !is_array($this->data[$key]) );
+        return !isset($this->data[$key]) || (isset($this->data[$key]) && !is_array($this->data[$key]));
     }
 
     public function checkUnique(string $table, string $key, PDO $pdo)
@@ -166,7 +166,7 @@ class Validator
                 $id = isset($checkTable[3]) ? $checkTable[3] : 'id';
                 $statement = $pdo->prepare('SELECT  COUNT(*) FROM ' . $table . '  WHERE ' . $column . '  = ? AND ' . $id . ' <> ?');
                 $statement->execute([$this->data[$key],$checkTable[2]]);
-            } elseif (isset($checkTable[2]) && ($checkTable[2] == null || $checkTable[2] == 'NULL' )) {
+            } elseif (isset($checkTable[2]) && ($checkTable[2] == null || $checkTable[2] == 'NULL')) {
                 $statement = $pdo->prepare('SELECT COUNT(*) FROM ' . $table . ' WHERE ' . $column . ' = ?');
                 $statement->execute([$this->data[$key]]);
             }
@@ -180,7 +180,7 @@ class Validator
         return !isset($this->data[$key]) ||
         (isset($this->data[$key]) &&
             (!is_numeric($this->data[$key])) ||
-            (!($this->data[$key] >= $numberOne) || !($this->data[$key] <= $numberTwo) ) );
+            (!($this->data[$key] >= $numberOne) || !($this->data[$key] <= $numberTwo)));
     }
 
     public function checkConfirmed(string $key)
@@ -189,7 +189,7 @@ class Validator
         return !isset($this->data[$confirmedField]) ||
         !isset($this->data[$key]) ||
         (isset($this->data[$confirmedField]) && isset($this->data[$key]) &&
-            $this->data[$confirmedField] !== $this->data[$key]  );
+            $this->data[$confirmedField] !== $this->data[$key]);
     }
 
     public function checkImageDimension(array $params, string $key)
@@ -212,8 +212,9 @@ class Validator
                 $subMethodArray = explode('=', $subMethod);
                 if (
                     count($subMethodArray) !== 2 ||
-                    (count($subMethodArray) == 2 &&
-                        ( !in_array($subMethodArray[0], $availableMethods) || !is_numeric($subMethodArray[1]) )
+                    (
+                        count($subMethodArray) == 2 &&
+                        (!in_array($subMethodArray[0], $availableMethods) || !is_numeric($subMethodArray[1]))
                     )
                 ) {
                     $this->throwSystemErrorMessage();
@@ -316,7 +317,7 @@ class Validator
 
     private function checkMinAndMax($countRuleString, $ruleString)
     {
-        return  $countRuleString == 2 && ($ruleString[0] == 'min' || $ruleString[0] == 'max' ) && !is_numeric($ruleString[1]);
+        return  $countRuleString == 2 && ($ruleString[0] == 'min' || $ruleString[0] == 'max') && !is_numeric($ruleString[1]);
     }
 
     private function checkMimeError($countRuleString, $ruleString, $countParams)
@@ -342,7 +343,7 @@ class Validator
             $count = count($ratio);
             if (
                 $count !== 2 || ($count == 2 &&
-                (!is_numeric($ratio[0]) || !is_numeric($ratio[1]) ) )
+                (!is_numeric($ratio[0]) || !is_numeric($ratio[1])))
             ) {
                 return true;
             }
